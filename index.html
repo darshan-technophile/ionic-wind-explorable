@@ -8,23 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 <meta name="description" content="A 10-page interactive explainer: how charges, corona discharge and ion collisions make wind with no moving parts.">
-<!--
-  WHAT IS IONIC WIND?, a single-file explorable.
-  Everything (art, animation, physics demos) is hand-written HTML/CSS/JS + SVG + Canvas.
-  No libraries, no images, no build step. Open index.html in a browser and it runs.
-  Code map:
-    1. Style: Paste-up theme (Hallmark), Newton runner, banners, demo sheets
-    2. <main>  , the 10 pages (each .page has text + one interactive demo)
-    3. Script  , page navigation, Newton banner runs, and one small
-                  simulation per page (search for "PAGE 1", "PAGE 2", ...)
--->
+
 <style>
-/* Hallmark · shape: app screen · genre: playful · theme: Paste-up (deal 1/3, seed interactive-science-explainer-teenagers-70ee·1fc0885b·2026-12-17·r0) · redesign: full
- * nav: index tabs on a copy sheet · signature: Newton running the fluorescent banner · states: power, polarity, spark trip, quiz · pasteup: kraft
- * axes: mid/display-condensed/chromatic-yellow · posture: committed · contrast: pass · v2.0.0 */
-/* Hallmark · answered F4 · app screens: each screen has one power control in the accent, the tabs above are navigation, not competing primaries */
-/* Hallmark · dismissed 23 · the banner is the one fluorescent sheet the Paste-up theme declares, posture committed in the stamp */
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, ten screens of owner copy strain the screen budget; the demos carry each screen and copy stays verbatim per redesign rules */
+
 :root{
   color-scheme:light;
   --space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;
@@ -62,7 +48,7 @@ h3{margin:0;font-family:var(--font-body);font-weight:500;overflow-wrap:break-wor
 p{text-wrap:pretty}
 button,input{font:inherit}
 svg{display:block}
-/* header: a copy sheet pinned over the board */
+
 header{position:sticky;top:0;z-index:var(--z-sticky-nav);background:var(--color-paper-3);
   border-bottom:2px solid var(--color-ink);box-shadow:var(--shadow-card)}
 .hwrap{max-width:var(--container);margin-inline:auto;padding:var(--space-sm) var(--gutter) var(--space-xs);
@@ -88,7 +74,7 @@ nav.dots button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ell
 nav.dots button:hover{translate:1px 1px;box-shadow:var(--shadow-offset-sm)}
 nav.dots button.on{background:var(--color-accent);box-shadow:var(--shadow-offset-sm);font-weight:700}
 nav.dots button.done{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-/* banner board */
+
 main{max-width:var(--container);margin-inline:auto;padding:var(--space-lg) var(--gutter) var(--space-xl)}
 #bannerStrip{position:relative;height:172px;overflow:hidden;background:var(--color-paper-2);
   border:2px solid var(--color-ink);box-shadow:var(--shadow-sheet);margin-bottom:var(--space-lg)}
@@ -116,7 +102,7 @@ main{max-width:var(--container);margin-inline:auto;padding:var(--space-lg) var(-
 @keyframes swing{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 @keyframes flap{from{rotate:-1.8deg}to{rotate:-.2deg}}
-/* pages: copy sheets on the board */
+
 .page{display:none;background:var(--color-paper-3);border:2px solid var(--color-ink);
   box-shadow:var(--shadow-sheet);padding:var(--space-xl);animation:pageIn var(--dur-long) var(--ease-out)}
 .page.active{display:block}
@@ -138,7 +124,7 @@ main{max-width:var(--container);margin-inline:auto;padding:var(--space-lg) var(-
   padding:var(--space-md);margin:var(--space-lg) 0;box-shadow:var(--shadow-offset)}
 .formula small{display:block;font-family:var(--font-body);font-size:1rem;text-transform:none;
   letter-spacing:0;margin-top:var(--space-xs);color:var(--color-rule-2)}
-/* demo column */
+
 .demo{border-left:2px solid var(--color-ink);padding-left:var(--gap-columns)}
 .demo h3{font-size:1.45rem;line-height:1.15}
 .demo .hint{font-size:1.02rem;color:var(--color-muted);margin:var(--space-2xs) 0 var(--space-md);line-height:1.45}
@@ -164,7 +150,7 @@ button.act[aria-pressed=true]{background:var(--color-ink);color:var(--color-pape
 .meter{height:14px;background:var(--color-paper-3);border:2px solid var(--color-ink);overflow:hidden;margin-top:var(--space-xs)}
 .meter>i{display:block;height:100%;background:var(--color-accent);transform:scaleX(0);transform-origin:left center;
   transition:transform var(--dur-short) var(--ease-out)}
-/* page 10 flyer wall + quiz */
+
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md);margin:var(--space-md) 0;align-items:start}
 .useCard{border:2px solid var(--color-ink);background:var(--color-paper-3);border-radius:0;
   box-shadow:var(--shadow-sheet);padding:var(--space-md);cursor:pointer;text-align:left;font:inherit;color:var(--color-ink);
@@ -192,7 +178,7 @@ button.act[aria-pressed=true]{background:var(--color-ink);color:var(--color-pape
 .quizQ .opts button.wrong{background:var(--color-ink);color:var(--color-paper-3);text-decoration:line-through}
 .quizQ .why{font-size:1.02rem;color:var(--color-muted);display:none;margin:var(--space-sm) 0 0}
 .quizQ.answered .why{display:block}
-/* footer nav */
+
 .footNav{display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);margin-top:var(--space-lg)}
 .footNav button{border:2px solid var(--color-ink);cursor:pointer;font-weight:700;border-radius:0;
   min-height:48px;padding:var(--space-xs) var(--space-lg);font-size:1.05rem;background:var(--color-accent);
@@ -212,7 +198,7 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
 .useCard .credit{font-size:.72rem;line-height:1.35;color:var(--color-muted);margin:0 0 .5rem}
 .useCard:nth-child(4) .credit{color:inherit;opacity:.85}
 .useCard .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-/* start screen: a paste-up poster with throwable physics clutter */
+
 #startScreen{position:fixed;inset:0;z-index:600;background:var(--color-paper);overflow:hidden}
 #startScreen::before{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;
   pointer-events:none;background-image:var(--fibre)}
@@ -241,7 +227,7 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
 .startCredit{position:absolute;left:0;right:0;bottom:0;padding:var(--space-md);text-align:center;
   font-size:1.1rem;pointer-events:none}
 .startCredit a{pointer-events:auto;font-weight:700}
-/* per-page credit footer */
+
 .pageFoot{margin-top:var(--space-xl);border-top:2px solid var(--color-ink);padding-top:var(--space-md);
   display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-lg);align-items:center;font-size:1.05rem}
 .pageFoot .madeBy{font-family:var(--font-display);font-size:1.5rem;text-transform:uppercase;letter-spacing:.02em}
@@ -273,7 +259,7 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
 <noscript><style>#startScreen{display:none}</style></noscript>
 </head>
 <body>
-<!-- Start screen: throwable physics clutter on a canvas, green start button. -->
+
 <div id="startScreen" role="dialog" aria-label="Start screen">
   <canvas id="toyCanvas" aria-label="Playground of physics objects. Drag and throw them, they bounce and collide."></canvas>
   <div class="startCard">
@@ -296,44 +282,44 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
 </header>
 
 <main>
-  <!-- Newton runs across this strip on every page change, pulling the title banner. -->
+  
   <section id="bannerStrip" aria-hidden="true">
     <div class="floor"></div>
     <div id="speech"><b>Professor Newton:</b> <span id="speechText"></span></div>
     <div id="runner">
       <div id="banner"><div id="bannerKicker">Page 1</div><div id="bannerTitle">A fan with no blades?</div></div>
       <div id="rope"></div>
-      <!-- Hand-coded SVG Newton: wild wig, goggles, waistcoat, apple. No image files. -->
+      
       <svg id="newton" viewBox="0 0 120 150" role="img" aria-label="Cartoon Isaac Newton with wild hair and goggles">
         <g class="bob">
-          <!-- legs -->
+          
           <g class="legB"><rect x="52" y="104" width="10" height="34" rx="5" fill="#8a6b45"/><ellipse cx="60" cy="141" rx="10" ry="5" fill="#2b2b2b"/></g>
           <g class="legA"><rect x="66" y="104" width="10" height="34" rx="5" fill="#a07c50"/><ellipse cx="74" cy="141" rx="10" ry="5" fill="#2b2b2b"/></g>
-          <!-- coat + waistcoat -->
+          
           <path d="M42 58 Q60 48 80 58 L88 112 Q60 122 34 112 Z" fill="#211d16"/>
           <path d="M54 56 L68 56 L72 108 Q61 113 50 108 Z" fill="#e9f542"/>
           <circle cx="61" cy="70" r="3" fill="#211d16"/><circle cx="61" cy="84" r="3" fill="#211d16"/><circle cx="61" cy="98" r="3" fill="#211d16"/>
-          <!-- free arm (points forward) -->
+          
           <g class="armFree"><rect x="78" y="62" width="30" height="10" rx="5" fill="#211d16" transform="rotate(-18 78 67)"/><circle cx="108" cy="57" r="6" fill="#f2c49b"/></g>
-          <!-- rope arm (reaches back to the banner) -->
+          
           <rect x="16" y="64" width="30" height="10" rx="5" fill="#171410" transform="rotate(24 46 69)"/>
           <circle cx="15" cy="79" r="6" fill="#f2c49b"/>
-          <!-- head -->
+          
           <circle cx="61" cy="40" r="22" fill="#f2c49b"/>
-          <!-- wild wig: curls kept clear of the face so both eyes show -->
+          
           <g fill="#f7f2e4" stroke="#b9b2a2" stroke-width="1">
             <circle cx="40" cy="26" r="10"/><circle cx="47" cy="14" r="11"/><circle cx="61" cy="10" r="12"/>
             <circle cx="75" cy="14" r="11"/><circle cx="82" cy="26" r="10"/>
             <circle cx="37" cy="42" r="8"/><circle cx="85" cy="42" r="8"/>
             <circle cx="36" cy="56" r="7"/><circle cx="86" cy="56" r="7"/>
           </g>
-          <!-- apple perched on the wig -->
+          
           <circle cx="61" cy="2" r="6" fill="#d62828"/><path d="M61 -2 Q65 -8 70 -7" stroke="#4a7c2f" stroke-width="2.4" fill="none"/>
-          <!-- nose + grin under the goggles -->
+          
           <path d="M61 44 q3 4 0 7" stroke="#c98a5a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
           <path d="M51 54 Q61 61 71 53" stroke="#8a4b2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
           <circle cx="45" cy="51" r="3.4" fill="#f0a08a" opacity=".65"/><circle cx="77" cy="51" r="3.4" fill="#f0a08a" opacity=".65"/>
-          <!-- mad-scientist goggles worn over BOTH eyes, eyes visible in the lenses -->
+          
           <rect x="38" y="33" width="46" height="6" rx="3" fill="#211d16"/>
           <circle cx="51" cy="38" r="9.5" fill="#d9f2ff" stroke="#211d16" stroke-width="3"/>
           <circle cx="71" cy="38" r="9.5" fill="#d9f2ff" stroke="#211d16" stroke-width="3"/>
@@ -346,7 +332,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
     </div>
   </section>
 
-  <!-- ================= PAGE 1 · THE HOOK ================= -->
   <article class="page active" data-title="A fan with no blades?" data-speech="No blades. No motor. Yet the flame bends! Something invisible is pushing the air…">
     <h2>A fan with no blades?</h2>
     <p class="standfirst">The mystery, page 1 of 10.</p>
@@ -381,7 +366,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
   <div class="pageFoot"><span class="madeBy">Made by Darshan</span><a href="https://github.com/darshan-technophile" target="_blank" rel="noopener">GitHub: darshan-technophile</a><a href="https://www.instagram.com/darsh.ml" target="_blank" rel="noopener">Instagram: @darsh.ml</a></div>
   </article>
 
-  <!-- ================= PAGE 2 · CHARGES ================= -->
   <article class="page" data-title="First: what is charge?" data-speech="Everything is made of atoms. Protons are +, electrons are −. Balance them and… neutral!">
     <h2>First: what is charge?</h2>
     <p class="standfirst">Building block 1, page 2 of 10.</p>
@@ -419,7 +403,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
   <div class="pageFoot"><span class="madeBy">Made by Darshan</span><a href="https://github.com/darshan-technophile" target="_blank" rel="noopener">GitHub: darshan-technophile</a><a href="https://www.instagram.com/darsh.ml" target="_blank" rel="noopener">Instagram: @darsh.ml</a></div>
   </article>
 
-  <!-- ================= PAGE 3 · CIRCUIT ================= -->
   <article class="page" data-title="Electrons on the move" data-speech="In a wire, electrons flow from the − terminal to the + terminal. Yes, really that way round!">
     <h2>Electrons on the move: the circuit</h2>
     <p class="standfirst">Building block 2, page 3 of 10.</p>
@@ -454,7 +437,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
   <div class="pageFoot"><span class="madeBy">Made by Darshan</span><a href="https://github.com/darshan-technophile" target="_blank" rel="noopener">GitHub: darshan-technophile</a><a href="https://www.instagram.com/darsh.ml" target="_blank" rel="noopener">Instagram: @darsh.ml</a></div>
   </article>
 
-  <!-- ================= PAGE 4 · SHARP POINTS / CORONA ================= -->
   <article class="page" data-title="Sharp points cheat" data-speech="Electric fields crowd onto sharp points. A needle can tear electrons off air itself, corona!">
     <h2>Sharp points cheat: corona discharge</h2>
     <p class="standfirst">The trick, page 4 of 10.</p>
@@ -490,7 +472,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
   <div class="pageFoot"><span class="madeBy">Made by Darshan</span><a href="https://github.com/darshan-technophile" target="_blank" rel="noopener">GitHub: darshan-technophile</a><a href="https://www.instagram.com/darsh.ml" target="_blank" rel="noopener">Instagram: @darsh.ml</a></div>
   </article>
 
-  <!-- ================= PAGE 5 · IONIZING AIR ================= -->
   <article class="page" data-title="Making ions out of air" data-speech="The corona is an ion factory! Strip an electron off, or stick one on, either way, charged air!">
     <h2>Making ions out of air</h2>
     <p class="standfirst">The ion factory, page 5 of 10.</p>
@@ -527,7 +508,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
   <div class="pageFoot"><span class="madeBy">Made by Darshan</span><a href="https://github.com/darshan-technophile" target="_blank" rel="noopener">GitHub: darshan-technophile</a><a href="https://www.instagram.com/darsh.ml" target="_blank" rel="noopener">Instagram: @darsh.ml</a></div>
   </article>
 
-  <!-- ================= PAGE 6 · ION DRIFT ================= -->
   <article class="page" data-title="Ions cross the gap" data-speech="The field drags each ion to the collector. Faster field, faster drift, v = μE!">
     <h2>Ions cross the gap</h2>
     <p class="standfirst">The crossing, page 6 of 10.</p>
@@ -561,7 +541,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
   <div class="pageFoot"><span class="madeBy">Made by Darshan</span><a href="https://github.com/darshan-technophile" target="_blank" rel="noopener">GitHub: darshan-technophile</a><a href="https://www.instagram.com/darsh.ml" target="_blank" rel="noopener">Instagram: @darsh.ml</a></div>
   </article>
 
-  <!-- ================= PAGE 7 · COLLISIONS ================= -->
   <article class="page" data-title="Bump! Momentum changes hands" data-speech="Here it is, my favourite part. Every bump hands momentum to neutral air. THAT is the wind!">
     <h2>Bump! Momentum changes hands</h2>
     <p class="standfirst">The heart of it, page 7 of 10.</p>
@@ -598,7 +577,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
   <div class="pageFoot"><span class="madeBy">Made by Darshan</span><a href="https://github.com/darshan-technophile" target="_blank" rel="noopener">GitHub: darshan-technophile</a><a href="https://www.instagram.com/darsh.ml" target="_blank" rel="noopener">Instagram: @darsh.ml</a></div>
   </article>
 
-  <!-- ================= PAGE 8 · THRUST / NEWTON 3 ================= -->
   <article class="page" data-title="Push air, get pushed" data-speech="My third law! Push air one way, and the device is pushed the other. Action, reaction!">
     <h2>Push air, get pushed</h2>
     <p class="standfirst">Newton’s turn, page 8 of 10.</p>
@@ -633,7 +611,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
   <div class="pageFoot"><span class="madeBy">Made by Darshan</span><a href="https://github.com/darshan-technophile" target="_blank" rel="noopener">GitHub: darshan-technophile</a><a href="https://www.instagram.com/darsh.ml" target="_blank" rel="noopener">Instagram: @darsh.ml</a></div>
   </article>
 
-  <!-- ================= PAGE 9 · VIRTUAL LAB ================= -->
   <article class="page" data-title="Your virtual lab" data-speech="Your turn, experimenter! Mind the spark gap, and never try 30,000 volts at home.">
     <h2>Your virtual lab</h2>
     <p class="standfirst">Experiment, page 9 of 10.</p>
@@ -676,7 +653,6 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
   <div class="pageFoot"><span class="madeBy">Made by Darshan</span><a href="https://github.com/darshan-technophile" target="_blank" rel="noopener">GitHub: darshan-technophile</a><a href="https://www.instagram.com/darsh.ml" target="_blank" rel="noopener">Instagram: @darsh.ml</a></div>
   </article>
 
-  <!-- ================= PAGE 10 · USES, LIMITS, QUIZ ================= -->
   <article class="page" data-title="Silent flight &amp; beyond" data-speech="From silent cooling to a plane with no moving parts, and now, a quiz, if you dare!">
     <h2>Silent flight &amp; beyond</h2>
     <p class="standfirst">The big picture, page 10 of 10.</p>
@@ -752,11 +728,9 @@ footer p{max-width:72ch;border-top:2px solid var(--color-ink);padding-top:var(--
 
 <script>
 "use strict";
-/* ================================================================
-   Helpers
-================================================================ */
+ 
 const $ = id => document.getElementById(id);
-/* Canvas palette, read from the CSS tokens so colour lives in one place. */
+ 
 const PAL = (() => { const cs = getComputedStyle(document.documentElement); const o = {};
   ["ion","electron","sky","neutral","paper","line","alert","rose","good","ink","soft","pale",
    "plate","metal","box","bench","balsa","spark","frost","dim","wick","smoke"]
@@ -780,9 +754,6 @@ function arrow(ctx,x1,y1,x2,y2,color,width=3){
 }
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ================================================================
-   Navigation + Professor Newton's banner runs
-================================================================ */
 const pages=[...document.querySelectorAll(".page")];
 const dotsEl=$("dots"); let current=0; const visited=new Set();
 pages.forEach((p,i)=>{
@@ -830,14 +801,11 @@ addEventListener("keydown",e=>{
   if(e.key==="ArrowRight")goTo(current+1);
   if(e.key==="ArrowLeft")goTo(current-1);
 });
-addEventListener("resize",()=>{ /* re-park Newton after rotation/resize */
+addEventListener("resize",()=>{  
   const strip=$("bannerStrip"),runner=$("runner");
   runner.style.transform=`translateX(${Math.max(0,strip.clientWidth-runner.offsetWidth-8)}px)`;
 });
 
-/* ================================================================
-   PAGE 1 · Bend the flame
-================================================================ */
 const p1={on:false,volt:0,parts:[]};
 for(let i=0;i<70;i++)p1.parts.push({x:rand(150,430),y:rand(70,300),s:rand(.6,1.4)});
 $("p1Power").addEventListener("click",e=>{
@@ -848,24 +816,24 @@ $("p1Volt").addEventListener("input",e=>{p1.volt=+e.target.value;$("p1VoltVal").
 function draw1(t){
   const c=$("cv1"),x=c.getContext("2d");x.clearRect(0,0,640,380);
   const wind=(p1.on&&p1.volt>18)?(p1.volt-18)/22*4.6:0;
-  // emitter wire + collector ring
+  
   x.strokeStyle=PAL.ion;x.lineWidth=4;x.beginPath();x.moveTo(150,50);x.lineTo(150,320);x.stroke();
   label(x,"emitter wire",150,338,PAL.ion,13);
   x.strokeStyle=PAL.neutral;x.lineWidth=9;x.beginPath();x.ellipse(420,185,26,125,0,0,TAU);x.stroke();
   label(x,"collector ring",420,338,PAL.line,13);
-  if(wind>0){ // corona glow
+  if(wind>0){ 
     const g=x.createRadialGradient(150,185,4,150,185,52);
     g.addColorStop(0,PAL.sky+"bf");g.addColorStop(1,PAL.sky+"00");
     x.fillStyle=g;x.beginPath();x.arc(150,185,52,0,TAU);x.fill();
   }
-  // air particles
+  
   p1.parts.forEach(p=>{
     p.x+=wind*p.s*1.7+Math.sin(t/500+p.y)*.25; p.y+=Math.sin(t/700+p.x*.05)*.3;
     if(p.x>455){p.x=155;p.y=rand(70,300);}
     circle(x,p.x,p.y,wind>0?3.4:2.4,wind>0?PAL.ion+"e6":PAL.neutral+"8c");
   });
   if(wind>0)for(let i=0;i<3;i++)arrow(x,240,110+i*75,330,110+i*75,PAL.sky+"d9",4);
-  // candle
+  
   x.fillStyle=PAL.paper;x.fillRect(512,238,34,92);
   x.fillStyle=PAL.line;x.fillRect(512,238,34,10);
   label(x,"candle",529,350,PAL.paper,13);
@@ -881,9 +849,6 @@ function draw1(t){
   $("p1State").textContent=!p1.on?"off":(wind>0?"ionic wind!":"below corona onset (~18 kV)");
 }
 
-/* ================================================================
-   PAGE 2 · Build an ion
-================================================================ */
 const p2={electrons:8};
 function p2Update(){
   const net=8-p2.electrons;
@@ -899,7 +864,7 @@ function draw2(t){
   const cx=320,cy=190;
   [78,128].forEach(r=>{x.strokeStyle=PAL.neutral+"66";x.lineWidth=2;
     x.beginPath();x.arc(cx,cy,r,0,TAU);x.stroke();});
-  // nucleus: 8 protons + 8 neutrons
+  
   for(let i=0;i<16;i++){
     const a=i/16*TAU, r=i%2?26:13;
     const px=cx+Math.cos(a)*r, py=cy+Math.sin(a)*r;
@@ -907,7 +872,7 @@ function draw2(t){
     label(x,i%2?"n":"+",px,py,"#fff",11);
   }
   label(x,"nucleus: 8 protons (+)",cx,cy+168,PAL.paper,14);
-  // electrons on two shells
+  
   for(let i=0;i<p2.electrons;i++){
     const shell=i<2?78:128, idx=i<2?i:i-2, count=i<2?2:Math.max(1,p2.electrons-2);
     const a=t/(shell===78?900:1500)+idx/count*TAU;
@@ -920,12 +885,9 @@ function draw2(t){
   label(x,"opposites attract · likes repel",cx,356,PAL.line,13,false);
 }
 
-/* ================================================================
-   PAGE 3 · Electron circuit
-================================================================ */
 const p3={closed:false,conventional:false,volt:6,offset:0};
-/* rectangle path: battery on the left, bulb on the right */
-function circuitPoint(s){ // s in [0,1) around the loop, starting at − terminal (top-left)
+ 
+function circuitPoint(s){ 
   const pts=[[110,90],[530,90],[530,290],[110,290]];
   const seg=[420,200,420,200], total=1240; let d=((s%1)+1)%1*total;
   for(let i=0;i<4;i++){ if(d<=seg[i]){const f=d/seg[i],a=pts[i],b=pts[(i+1)%4];
@@ -944,16 +906,16 @@ $("p3Volt").addEventListener("input",e=>{p3.volt=+e.target.value;$("p3VoltVal").
 function draw3(t,dt){
   const c=$("cv3"),x=c.getContext("2d");x.clearRect(0,0,640,380);
   if(p3.closed)p3.offset+=dt*0.000035*p3.volt*(p3.conventional?-1:1);
-  // wires (gap at top for the switch)
+  
   x.strokeStyle=PAL.ion;x.lineWidth=5;x.lineCap="round";
   x.beginPath();x.moveTo(110,90);x.lineTo(272,90);x.moveTo(368,90);x.lineTo(530,90);
   x.lineTo(530,290);x.lineTo(110,290);x.stroke();
-  // switch blade
+  
   x.strokeStyle=PAL.paper;x.lineWidth=6;x.beginPath();x.moveTo(272,90);
   x.lineTo(p3.closed?368:352,p3.closed?90:52);x.stroke();
   circle(x,272,90,7,PAL.paper);circle(x,368,90,7,PAL.paper);
   label(x,"switch",320,42,PAL.paper,13);
-  // battery (left side): − top, + bottom
+  
   x.fillStyle=PAL.box;x.fillRect(78,140,64,100);
   x.strokeStyle=PAL.neutral;x.lineWidth=2;x.strokeRect(78,140,64,100);
   x.fillStyle=PAL.electron;x.fillRect(78,140,64,34);
@@ -962,7 +924,7 @@ function draw3(t,dt){
   label(x,p3.volt+" V supply",110,262,PAL.paper,12);
   x.strokeStyle=PAL.ion;x.lineWidth=5;x.beginPath();
   x.moveTo(110,140);x.lineTo(110,90);x.moveTo(110,240);x.lineTo(110,290);x.stroke();
-  // bulb (right side)
+  
   const glow=p3.closed?p3.volt/12:0;
   if(glow>0){const g=x.createRadialGradient(530,190,4,530,190,70);
     g.addColorStop(0,PAL.spark+Math.round(.85*glow*255).toString(16).padStart(2,"0"));g.addColorStop(1,PAL.spark+"00");
@@ -971,10 +933,10 @@ function draw3(t,dt){
   x.strokeStyle=PAL.paper;x.lineWidth=2;x.beginPath();x.arc(530,190,27,0,TAU);x.stroke();
   x.beginPath();x.moveTo(518,178);x.lineTo(542,202);x.moveTo(542,178);x.lineTo(518,202);x.stroke();
   label(x,"bulb",578,190,PAL.paper,13);
-  // moving charges
+  
   for(let i=0;i<26;i++){
     const[px,py]=circuitPoint(p3.offset+i/26);
-    if(py===90&&px>272&&px<368&&!p3.closed)continue; // none cross an open switch
+    if(py===90&&px>272&&px<368&&!p3.closed)continue; 
     circle(x,px,py,9,p3.conventional?PAL.ion:PAL.electron);
     label(x,p3.conventional?"+":"−",px,py,PAL.ink,12);
   }
@@ -984,25 +946,22 @@ function draw3(t,dt){
   $("p3Bulb").textContent=!p3.closed?"dark":(p3.volt<5?"dim":p3.volt<9?"glowing":"bright!");
 }
 
-/* ================================================================
-   PAGE 4 · Corona at a sharp tip (illustrative onset model)
-================================================================ */
-const p4={volt:14,radius:4}; // radius slider 1..20 → 0.1..2.0 mm
+const p4={volt:14,radius:4}; 
 $("p4Volt").addEventListener("input",e=>{p4.volt=+e.target.value;$("p4VoltVal").textContent=p4.volt+" kV";});
 $("p4Radius").addEventListener("input",e=>{p4.radius=+e.target.value;$("p4RadiusVal").textContent=(p4.radius/10).toFixed(1)+" mm";});
 function draw4(t){
   const c=$("cv4"),x=c.getContext("2d");x.clearRect(0,0,640,380);
   const rmm=p4.radius/10;
-  const onset=6+18*rmm;                       // kV needed for corona (teaching model)
+  const onset=6+18*rmm;                       
   const ratio=p4.volt/onset, corona=ratio>=1;
   const tipX=270,tipY=185;
-  // field lines fanning from tip to plate
+  
   for(let i=-4;i<=4;i++){
     x.strokeStyle=`rgba(127,209,232,${.18+.5*clamp(ratio,0,1)})`;x.lineWidth=2;
     x.beginPath();x.moveTo(tipX,tipY);
     x.quadraticCurveTo(420,tipY+i*38,545,tipY+i*30);x.stroke();
   }
-  // needle (blunter = fatter, rounder tip)
+  
   const fat=8+p4.radius*1.5;
   x.fillStyle=PAL.metal;x.beginPath();
   x.moveTo(60,tipY-fat);x.lineTo(tipX-14,tipY-fat*.32);
@@ -1010,10 +969,10 @@ function draw4(t){
   x.lineTo(60,tipY+fat);x.closePath();x.fill();
   label(x,"emitter needle  +"+p4.volt+" kV",150,tipY-fat-24,PAL.ion,14);
   label(x,"tip radius "+rmm.toFixed(1)+" mm",150,tipY+fat+26,PAL.line,13);
-  // collector plate
+  
   x.fillStyle=PAL.plate;x.fillRect(545,55,20,260);
   label(x,"collector",555,338,PAL.line,13);
-  if(corona){ // glowing sheath + sparks of ionization
+  if(corona){ 
     const pulse=1+Math.sin(t/110)*.12;
     const g=x.createRadialGradient(tipX,tipY,2,tipX,tipY,58*pulse);
     g.addColorStop(0,"rgba(190,240,255,.95)");g.addColorStop(.4,PAL.sky+"8c");
@@ -1030,9 +989,6 @@ function draw4(t){
   $("p4Meter").style.transform="scaleX("+clamp(ratio,0,1)+")";
 }
 
-/* ================================================================
-   PAGE 5 · The ion factory
-================================================================ */
 const p5={positive:true,on:true,made:0,parts:[]};
 function p5Spawn(p){p.x=rand(20,120);p.y=rand(60,320);p.ion=false;p.vx=rand(.7,1.4);p.wob=rand(0,TAU);return p;}
 for(let i=0;i<46;i++){const p=p5Spawn({});p.x=rand(20,560);p5.parts.push(p);}
@@ -1048,31 +1004,31 @@ $("p5Power").addEventListener("click",e=>{
 function draw5(t){
   const c=$("cv5"),x=c.getContext("2d");x.clearRect(0,0,640,380);
   const tipX=210,tipY=185;
-  // corona sheath
+  
   if(p5.on){const g=x.createRadialGradient(tipX,tipY,4,tipX,tipY,86);
     g.addColorStop(0,PAL.sky+"80");g.addColorStop(1,PAL.sky+"00");
     x.fillStyle=g;x.beginPath();x.arc(tipX,tipY,86,0,TAU);x.fill();
     x.setLineDash([5,6]);x.strokeStyle=PAL.pale+"99";x.lineWidth=2;
     x.beginPath();x.arc(tipX,tipY,86,0,TAU);x.stroke();x.setLineDash([]);
     label(x,"corona sheath",tipX,tipY-104,PAL.pale,13);}
-  // emitter needle + collector
+  
   x.fillStyle=PAL.metal;x.beginPath();
   x.moveTo(40,tipY-17);x.lineTo(tipX,tipY-3);x.lineTo(tipX,tipY+3);x.lineTo(40,tipY+17);
   x.closePath();x.fill();
   label(x,p5.positive?"emitter +":"emitter −",95,tipY-36,PAL.ion,15);
   x.fillStyle=PAL.plate;x.fillRect(565,55,20,260);
   label(x,p5.positive?"collector −":"collector +",555,338,PAL.line,13);
-  // molecules → ions
+  
   p5.parts.forEach(p=>{
     const inSheath=Math.hypot(p.x-tipX,p.y-tipY)<86;
     if(p5.on&&inSheath&&!p.ion&&Math.random()<.06){p.ion=true;p5.made++;}
     p.x+=p.ion?3.4:p.vx; p.y+=Math.sin(t/420+p.wob)*(p.ion?.5:1.1);
-    if(p.ion)p.y+=(tipY-p.y)*.004; // funnel toward collector
+    if(p.ion)p.y+=(tipY-p.y)*.004; 
     if(p.x>560)p5Spawn(p);
     if(p.ion){
       circle(x,p.x,p.y,11,p5.positive?PAL.ion:PAL.electron);
       label(x,p5.positive?"+":"−",p.x,p.y,PAL.ink,14);
-    }else{ // neutral molecule: two joined atoms
+    }else{ 
       circle(x,p.x-6,p.y,8,PAL.neutral);circle(x,p.x+6,p.y,8,PAL.dim);
     }
   });
@@ -1085,9 +1041,7 @@ function draw5(t){
 
 <script>
 "use strict";
-/* ================================================================
-   PAGE 6 · Ion drift across the gap
-================================================================ */
+ 
 const p6={volt:30,gap:5,lines:true,ions:[]};
 for(let i=0;i<60;i++)p6.ions.push({f:Math.random(),y:rand(65,305),wob:rand(0,TAU)});
 $("p6Volt").addEventListener("input",e=>{p6.volt=+e.target.value;$("p6VoltVal").textContent=p6.volt+" kV";});
@@ -1099,28 +1053,28 @@ $("p6Lines").addEventListener("click",e=>{
 function draw6(t,dt){
   const c=$("cv6"),x=c.getContext("2d");x.clearRect(0,0,640,380);
   const gapPx=p6.gap*40, ex=320-gapPx/2, cxp=320+gapPx/2;
-  const E=p6.volt/(p6.gap*10);              // MV/m
-  const v=2e-4*E*1e6;                       // drift speed m/s  (v = μE)
-  const ms=(p6.gap/100)/v*1000;              // crossing time in ms
+  const E=p6.volt/(p6.gap*10);              
+  const v=2e-4*E*1e6;                       
+  const ms=(p6.gap/100)/v*1000;              
   if(p6.lines)for(let i=0;i<5;i++){
     const y=85+i*52;
     arrow(x,ex+16,y,cxp-22,y,PAL.sky+"73",2.5);
   }
-  // emitter wire + corona glow
+  
   const g=x.createLinearGradient(ex-34,0,ex+34,0);
   g.addColorStop(0,PAL.sky+"00");g.addColorStop(.5,PAL.sky+"8c");
   g.addColorStop(1,PAL.sky+"00");
   x.fillStyle=g;x.fillRect(ex-34,45,68,280);
   x.strokeStyle=PAL.ion;x.lineWidth=4;x.beginPath();x.moveTo(ex,45);x.lineTo(ex,325);x.stroke();
   label(x,"emitter +"+p6.volt+" kV",ex,352,PAL.ion,13);
-  // collector plate
+  
   x.fillStyle=PAL.plate;x.fillRect(cxp,45,18,280);
   label(x,"collector −",cxp+9,352,PAL.line,13);
-  // gap dimension
+  
   x.strokeStyle=PAL.paper+"99";x.lineWidth=1.5;x.setLineDash([4,4]);
   x.beginPath();x.moveTo(ex,28);x.lineTo(cxp,28);x.stroke();x.setLineDash([]);
   label(x,"gap = "+p6.gap+" cm",320,28,PAL.paper,13);
-  // ions: fraction f across the gap, speed scaled from real drift speed
+  
   p6.ions.forEach(p=>{
     p.f+=dt*0.0000045*v;
     if(p.f>1){p.f=0;p.y=rand(65,305);}
@@ -1132,9 +1086,6 @@ function draw6(t,dt){
   $("p6Time").textContent=ms.toFixed(2)+" ms";
 }
 
-/* ================================================================
-   PAGE 7 · The collision chamber (the heart of ionic wind)
-================================================================ */
 const p7={on:true,slow:false,volt:28,hits:0,ions:[],neutrals:[],flashes:[]};
 function p7Reset(){
   p7.hits=0;p7.flashes=[];
@@ -1156,35 +1107,35 @@ function draw7(t,dt){
   const c=$("cv7"),x=c.getContext("2d");x.clearRect(0,0,640,380);
   const step=(p7.slow?0.22:1)*clamp(dt/16.7,.4,2);
   const ionTarget=p7.on?1.2+(p7.volt-10)/30*3.4:0;
-  // emitter / collector hints
+  
   x.strokeStyle=PAL.ion+"cc";x.lineWidth=4;
   x.beginPath();x.moveTo(14,20);x.lineTo(14,360);x.stroke();
   x.fillStyle=PAL.plate+"e6";x.fillRect(622,20,10,340);
   label(x,"emitter",44,26,PAL.ion,11,"left");label(x,"collector",612,26,PAL.line,11,"right");
-  // neutrals: Brownian jiggle + momentum they received, slowly shared/lost
+  
   let driftSum=0;
   p7.neutrals.forEach(n=>{
     n.vx+=rand(-.06,.06);n.vy+=rand(-.06,.06);
-    n.vx*=0.992;n.vy*=0.985;                       // drag / mixing
+    n.vx*=0.992;n.vy*=0.985;                       
     n.x+=n.vx*step;n.y+=n.vy*step;
     if(n.x>614){n.x=24;} if(n.x<20){n.x=610;}
     if(n.y<26||n.y>354)n.vy*=-1;
     n.y=clamp(n.y,26,354); driftSum+=n.vx;
     circle(x,n.x,n.y,8,PAL.sky+"d9");
   });
-  // ions: pulled right by the field, lose speed in collisions, re-accelerate
+  
   p7.ions.forEach(ion=>{
-    ion.vx+=(ionTarget-ion.vx)*0.045*step;         // field re-accelerates
+    ion.vx+=(ionTarget-ion.vx)*0.045*step;         
     ion.vy+=rand(-.05,.05);ion.vy*=.95;
     ion.x+=ion.vx*step;ion.y+=ion.vy*step;
-    if(ion.x>614){ion.x=24;ion.y=rand(35,345);ion.vx=1;}  // neutralized at collector, new ion at emitter
+    if(ion.x>614){ion.x=24;ion.y=rand(35,345);ion.vx=1;}  
     if(ion.y<26||ion.y>354)ion.vy*=-1;
     ion.y=clamp(ion.y,26,354);
-    // collision check against neutrals
+    
     for(const n of p7.neutrals){
       const dx=n.x-ion.x,dy=n.y-ion.y;
-      if(dx*dx+dy*dy<289&&ion.vx>.7){             // within 17px
-        const give=ion.vx*0.42;                    // momentum handed over
+      if(dx*dx+dy*dy<289&&ion.vx>.7){             
+        const give=ion.vx*0.42;                    
         n.vx+=give;n.vy+=dy*0.03;
         ion.vx*=0.45;ion.vy-=dy*0.02;
         p7.hits++;
@@ -1194,7 +1145,7 @@ function draw7(t,dt){
     }
     circle(x,ion.x,ion.y,10,PAL.ion);label(x,"+",ion.x,ion.y,PAL.ink,13);
   });
-  // collision flashes
+  
   p7.flashes=p7.flashes.filter(f=>f.life>0);
   p7.flashes.forEach(f=>{
     f.life-=.07*step;
@@ -1204,16 +1155,13 @@ function draw7(t,dt){
       x.lineTo(f.x+Math.cos(a)*13,f.y+Math.sin(a)*13);x.stroke();}
   });
   const wind=clamp(driftSum/p7.neutrals.length*2.6,0,6);
-  if(wind>.35)arrow(x,230,332,230+wind*52,332,PAL.sky+"e6",4); // wind direction
+  if(wind>.35)arrow(x,230,332,230+wind*52,332,PAL.sky+"e6",4); 
   label(x,p7.on?"ions bump neutrals → air drifts right":"field off, air only jiggles (heat)",
         320,364,PAL.paper,13);
   $("p7Hits").textContent=p7.hits.toLocaleString();
   $("p7Wind").textContent=wind.toFixed(1)+" m/s";
 }
 
-/* ================================================================
-   PAGE 8 · The lifter (F = Id/μ)
-================================================================ */
 const p8={current:8,gap:5,volt:30,parts:[],liftY:0};
 for(let i=0;i<56;i++)p8.parts.push({x:rand(190,450),y:rand(60,340),s:rand(.7,1.5)});
 $("p8Current").addEventListener("input",e=>{p8.current=+e.target.value;$("p8CurrentVal").textContent=(p8.current/10).toFixed(1)+" mA";});
@@ -1223,29 +1171,29 @@ function draw8(t){
   const c=$("cv8"),x=c.getContext("2d");x.clearRect(0,0,640,380);
   const I=p8.current/10000, d=p8.gap/100, mu=2e-4;
   const F=I*d/mu, grams=F/9.81*1000, P=p8.volt*1000*I;
-  const weightN=0.018*9.81;                        // an 18 g lifter
+  const weightN=0.018*9.81;                        
   const targetY=F>weightN?clamp((F-weightN)*260,0,86):0;
   p8.liftY+=(targetY-p8.liftY)*.04;
   const baseY=272-p8.liftY+Math.sin(t/600)*2, cx=320;
-  // table
+  
   x.fillStyle=PAL.bench;x.fillRect(60,326,520,12);
   label(x,"bench",320,356,PAL.line,12);
-  // air pushed down
+  
   p8.parts.forEach(p=>{
     p.y+=(0.4+F*9)*p.s; p.x+=Math.sin(t/500+p.y*.04)*.5;
     if(p.y>322){p.y=baseY-64;p.x=rand(205,435);}
     circle(x,p.x,p.y,3,PAL.sky+"bf");
   });
   if(F>.02)for(let i=-1;i<=1;i++)arrow(x,cx+i*80,baseY+6,cx+i*80,baseY+52,PAL.sky+"e6",4);
-  // lifter: foil skirt + balsa frame + emitter wire above
+  
   const gapPx=p8.gap*11;
-  x.fillStyle=PAL.metal;x.beginPath();             // foil collector skirt
+  x.fillStyle=PAL.metal;x.beginPath();             
   x.moveTo(cx-118,baseY);x.lineTo(cx+118,baseY);x.lineTo(cx+96,baseY+34);x.lineTo(cx-96,baseY+34);
   x.closePath();x.fill();
-  x.strokeStyle=PAL.balsa;x.lineWidth=5;           // balsa struts
+  x.strokeStyle=PAL.balsa;x.lineWidth=5;           
   [-96,-32,32,96].forEach(dx=>{x.beginPath();x.moveTo(cx+dx,baseY);
     x.lineTo(cx+dx*.82,baseY-gapPx);x.stroke();});
-  x.strokeStyle=PAL.ion;x.lineWidth=3.5;         // emitter wire
+  x.strokeStyle=PAL.ion;x.lineWidth=3.5;         
   x.beginPath();x.moveTo(cx-104,baseY-gapPx);x.lineTo(cx+104,baseY-gapPx);x.stroke();
   if(F>.02){const g=x.createLinearGradient(0,baseY-gapPx-20,0,baseY-gapPx+20);
     g.addColorStop(0,PAL.sky+"00");g.addColorStop(.5,PAL.sky+"99");
@@ -1253,7 +1201,7 @@ function draw8(t){
     x.fillStyle=g;x.fillRect(cx-104,baseY-gapPx-20,208,40);}
   label(x,"emitter wire +"+p8.volt+" kV",cx,baseY-gapPx-30,PAL.ion,13);
   label(x,"foil collector",cx,baseY+52,PAL.line,12);
-  // thrust arrow up
+  
   if(F>.02)arrow(x,548,300,548,300-clamp(F*300,18,190),PAL.good,6);
   label(x,"thrust",548,318,PAL.soft,12);
   label(x,F>weightN?"LIFTOFF! thrust beats its 18 g weight":
@@ -1264,9 +1212,6 @@ function draw8(t){
   $("p8Power").textContent=P.toFixed(0)+" W";
 }
 
-/* ================================================================
-   PAGE 9 · Virtual lab (full rig + spark trip + ozone)
-================================================================ */
 const p9={on:false,positive:true,volt:26,gap:5,hum:40,sparkUntil:0,smoke:[]};
 for(let i=0;i<80;i++)p9.smoke.push({x:rand(60,580),y:rand(60,310),s:rand(.6,1.5),wob:rand(0,TAU)});
 $("p9Power").addEventListener("click",e=>{
@@ -1282,23 +1227,23 @@ $("p9Gap").addEventListener("input",e=>{p9.gap=+e.target.value;$("p9GapVal").tex
 $("p9Hum").addEventListener("input",e=>{p9.hum=+e.target.value;$("p9HumVal").textContent=p9.hum+"%";});
 function draw9(t){
   const c=$("cv9"),x=c.getContext("2d");x.clearRect(0,0,640,380);
-  const onset=8+2.2*p9.gap+(p9.hum-40)*0.02;       // corona onset (teaching model)
-  const sparkV=14+4.5*p9.gap;                      // gap breaks down entirely
+  const onset=8+2.2*p9.gap+(p9.hum-40)*0.02;       
+  const sparkV=14+4.5*p9.gap;                      
   let current=0,wind=0,thrust=0,state="off";
-  if(p9.on&&p9.volt>=sparkV){                     // SPARK! supply trips
+  if(p9.on&&p9.volt>=sparkV){                     
     p9.on=false;p9.sparkUntil=performance.now()+1100;
     const b=$("p9Power");b.setAttribute("aria-pressed","false");b.textContent="Power: OFF";
   }
   const sparking=performance.now()<p9.sparkUntil;
   if(p9.on&&p9.volt>onset){
-    current=6*Math.pow(p9.volt-onset,1.6)*(1-p9.hum/350);   // µA
+    current=6*Math.pow(p9.volt-onset,1.6)*(1-p9.hum/350);   
     wind=0.28*Math.sqrt(current);
-    thrust=current*1e-6*(p9.gap/100)/2e-4*1000;              // mN
+    thrust=current*1e-6*(p9.gap/100)/2e-4*1000;              
     state="corona wind flowing";
   }else if(p9.on){state="below onset ≈"+onset.toFixed(0)+" kV, nothing happens";}
   if(sparking)state="SPARK! gap too small, supply tripped";
   const gapPx=p9.gap*38, ex=320-gapPx/2, cxp=320+gapPx/2;
-  // supply box + wires
+  
   x.fillStyle=PAL.box;x.fillRect(36,286,128,62);
   x.strokeStyle=PAL.neutral;x.lineWidth=2;x.strokeRect(36,286,128,62);
   label(x,"HV supply",100,306,PAL.paper,13);
@@ -1307,7 +1252,7 @@ function draw9(t){
   x.moveTo(130,286);x.lineTo(130,120);x.lineTo(ex,120);x.stroke();
   x.strokeStyle=PAL.electron;x.beginPath();
   x.moveTo(70,286);x.lineTo(70,352);x.lineTo(cxp,352);x.lineTo(cxp,300);x.stroke();
-  // emitter + collector
+  
   if(current>0){const g=x.createLinearGradient(ex-30,0,ex+30,0);
     g.addColorStop(0,PAL.sky+"00");g.addColorStop(.5,PAL.sky+"99");
     g.addColorStop(1,PAL.sky+"00");x.fillStyle=g;x.fillRect(ex-30,60,60,240);}
@@ -1315,7 +1260,7 @@ function draw9(t){
   label(x,"emitter "+(p9.positive?"+":"−"),ex,42,PAL.ion,13);
   x.fillStyle=PAL.plate;x.fillRect(cxp,60,18,240);
   label(x,"collector "+(p9.positive?"−":"+"),cxp+9,42,PAL.line,13);
-  // smoke streamers reveal the flow
+  
   p9.smoke.forEach(p=>{
     p.x+=wind*p.s*1.9+Math.sin(t/600+p.wob)*.3;
     p.y+=Math.sin(t/800+p.wob)*.35-(wind>0?0:.25);
@@ -1324,7 +1269,7 @@ function draw9(t){
     circle(x,p.x,p.y,4.5,PAL.smoke+"80");
   });
   if(wind>0)for(let i=0;i<3;i++)arrow(x,ex+40,110+i*70,cxp-34,110+i*70,PAL.sky+"d9",4);
-  if(sparking){ // jagged arc
+  if(sparking){ 
     x.strokeStyle=PAL.spark;x.lineWidth=4;x.beginPath();x.moveTo(ex,180);
     let px=ex;while(px<cxp-24){px+=rand(16,34);x.lineTo(px,180+rand(-34,34));}
     x.lineTo(cxp,180);x.stroke();
@@ -1339,9 +1284,6 @@ function draw9(t){
   $("p9Ozone").style.transform="scaleX("+(ozone/100)+")";
 }
 
-/* ================================================================
-   PAGE 10 · Cards + quiz
-================================================================ */
 document.querySelectorAll(".useCard").forEach(card=>{
   const pick=()=>{
     document.querySelectorAll(".useCard").forEach(c=>{c.style.outline="";c.setAttribute("aria-pressed","false")});
@@ -1373,9 +1315,6 @@ document.querySelectorAll(".quizQ").forEach(q=>{
   });
 });
 
-/* ================================================================
-   Main animation loop, only the visible page's demo runs
-================================================================ */
 const drawers=[draw1,draw2,draw3,draw4,draw5,draw6,draw7,draw8,draw9,null];
 let lastT=performance.now();
 function loop(now){
@@ -1384,7 +1323,7 @@ function loop(now){
   if(d)d(now,dt);
   requestAnimationFrame(loop);
 }
-/* Start on the page named in the URL hash (#page-3), else page 1 */
+ 
 const startPage=clamp((parseInt((location.hash.match(/page-(\d+)/)||[])[1])||1)-1,0,9);
 p2Update();
 goTo(startPage);
@@ -1393,10 +1332,7 @@ requestAnimationFrame(loop);
 
 <script>
 "use strict";
-/* ================================================================
-   Start screen toys: little physics/electronics tokens with real
-   gravity, wall bounces, circle collisions and pointer throwing.
-================================================================ */
+ 
 (() => {
   const screen = document.getElementById("startScreen");
   const cv = document.getElementById("toyCanvas");
@@ -1493,7 +1429,7 @@ requestAnimationFrame(loop);
         if (b.y > H - b.r){ b.y = H - b.r; b.vy = -Math.abs(b.vy) * .78; b.vx *= .96; b.vr += b.vx * .002; }
       }
     }
-    /* circle collisions: push apart and swap momentum along the normal */
+     
     for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++){
       const a = bodies[i], b = bodies[j];
       let dx = b.x - a.x, dy = b.y - a.y;
@@ -1518,7 +1454,7 @@ requestAnimationFrame(loop);
     [px, py] = pos(e); pvx = pvy = 0;
     held = [...bodies].reverse().find(b => (b.x - px) ** 2 + (b.y - py) ** 2 < (b.r + 14) ** 2) || null;
     if (held){ held.vx = held.vy = 0; cv.setPointerCapture(e.pointerId); }
-    else { /* tap empty board: a little shockwave */
+    else {  
       for (const b of bodies){ const dx = b.x - px, dy = b.y - py, d = Math.max(40, Math.hypot(dx, dy));
         b.vx += dx / d * 7; b.vy += dy / d * 7 - 3; }
     }
@@ -1534,7 +1470,7 @@ requestAnimationFrame(loop);
   cv.addEventListener("pointercancel", release);
   addEventListener("resize", () => { if (running){ resize(); } });
   resize(); spawn(); step();
-  window.__toys = bodies; /* handy for testing */
+  window.__toys = bodies;  
   document.getElementById("startBtn").addEventListener("click", () => {
     running = false; cancelAnimationFrame(raf);
     screen.remove();
